@@ -117,6 +117,15 @@ pipeline {
             }
         }
 
+        stage('Import Image to k3d') {
+                steps {
+                    echo "Importing image into k3d cluster..."
+
+                    sh """
+                        k3d image import ${IMAGE_NAME}:${IMAGE_TAG} -c ${CLUSTER_NAME}
+                    """
+                }
+            }
 
         stage('Deploy to Kubernetes') {
             steps {
@@ -131,17 +140,6 @@ pipeline {
                 sh "kubectl rollout status deployment/user-service -n services"
             }
         }
-
-    stage('Import Image to k3d') {
-        steps {
-            echo "Importing image into k3d cluster..."
-
-            sh """
-                k3d image import ${IMAGE_NAME}:${IMAGE_TAG} -c ${CLUSTER_NAME}
-            """
-        }
-    }
-
     }
 
 
