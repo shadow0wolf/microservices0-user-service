@@ -1,5 +1,5 @@
 server:
-  port: 0   # random port (important for service discovery)
+  port: 8080
 
 spring:
   application:
@@ -18,10 +18,13 @@ spring:
 
   cloud:
     consul:
-      host: localhost
-      port: 8500
       discovery:
+        enabled: true
         register: true
+        health-check-path: /actuator/health
+      host: consul-client.consul.svc.cluster.local
+      port: 8500
+
 
 management:
   endpoints:
