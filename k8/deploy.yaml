@@ -38,6 +38,11 @@ spec:
           ports:
             - containerPort: 8080
               name: http
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
 
           # Basic health checks (very important in real systems)
           livenessProbe:
