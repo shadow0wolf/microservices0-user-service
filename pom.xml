@@ -83,7 +83,7 @@
         </dependencies>
     </dependencyManagement>
 
-    <!-- 🔥 FAT JAR BUILD CONFIGURATION -->
+
     <build>
         <plugins>
 
