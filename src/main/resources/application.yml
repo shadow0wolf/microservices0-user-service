@@ -1,0 +1,30 @@
+server:
+  port: 0   # random port (important for service discovery)
+
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        register: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
